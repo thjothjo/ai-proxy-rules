@@ -189,6 +189,9 @@ IP-ASN,14061,no-resolve
 DOMAIN-SUFFIX,crewai.com
 
 # Cursor / Core
+DOMAIN,api2.cursor.sh,extended-matching
+DOMAIN,api3.cursor.sh,extended-matching
+DOMAIN-SUFFIX,us12.cursorvm.com,extended-matching
 DOMAIN-SUFFIX,cursor-cdn.com
 DOMAIN-SUFFIX,cursor.com
 DOMAIN-SUFFIX,cursor.sh
