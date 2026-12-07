@@ -1,7 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { aggregateProviders, aggregateProvidersByCategory, aggregateProvidersByScope, mergeRuleSets, providerToTarget } from "../scripts/data.js";
+import { aggregateProviders, aggregateProvidersByCategory, aggregateProvidersByScope, loadAllProviders, mergeRuleSets, providerToTarget } from "../scripts/data.js";
 import { render } from "../scripts/generators/index.js";
 import type { ProviderSource } from "../scripts/types.js";
+
+it("preserves subscriber-maintained Cursor rules in the generated global Surge list", async () => {
+  const providers = await loadAllProviders("data/providers");
+  const global = aggregateProvidersByScope(providers, "global", "global", "Global", "");
+  const lines = render("surge", global).content.split("\n");
+  const cursorGroup = lines.indexOf("# Cursor / Core");
+
+  expect(cursorGroup).toBeGreaterThanOrEqual(0);
+  expect(lines.slice(cursorGroup + 1, cursorGroup + 4)).toEqual([
+    "DOMAIN,api2.cursor.sh,extended-matching",
+    "DOMAIN,api3.cursor.sh,extended-matching",
+    "DOMAIN-SUFFIX,us12.cursorvm.com,extended-matching"
+  ]);
+});
 
 const anthropic: ProviderSource = {
   provider: "anthropic",

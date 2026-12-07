@@ -1,4 +1,5 @@
 import type { Format, RenderedFile, RenderTarget, RuleSet } from "../types.js";
+import { globalSurgeLocalRules } from "./surge-local-rules.js";
 
 const REPO_URL = "https://github.com/VPSDance/ai-proxy-rules";
 
@@ -56,9 +57,11 @@ export function render(format: Format, target: RenderTarget): RenderedFile {
 }
 
 function renderSurge(target: RenderTarget): string {
+  const localRules = target.id === "global" ? globalSurgeLocalRules : undefined;
   return withHeader(
     target,
-    renderGroupedLines(target, (rules) => [
+    renderGroupedLines(target, (rules, groupName) => [
+      ...(localRules?.get(groupName) ?? []),
       ...rules.domain.map((value) => `DOMAIN,${value}`),
       ...rules.domainSuffix.map((value) => `DOMAIN-SUFFIX,${value}`),
       ...rules.domainKeyword.map((value) => `DOMAIN-KEYWORD,${value}`),
@@ -208,13 +211,13 @@ function headerLines(target: RenderTarget): string[] {
 
 function renderGroupedLines(
   target: RenderTarget,
-  renderRules: (rules: RuleSet) => string[]
+  renderRules: (rules: RuleSet, groupName: string) => string[]
 ): string[] {
   const seen = new Set<string>();
   const lines: string[] = [];
 
   for (const group of target.groups) {
-    const groupLines = renderRules(group.rules).filter((line) => {
+    const groupLines = renderRules(group.rules, group.name).filter((line) => {
       if (seen.has(line)) {
         return false;
       }
