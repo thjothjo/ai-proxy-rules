@@ -58,19 +58,28 @@ export function render(format: Format, target: RenderTarget): RenderedFile {
 
 function renderSurge(target: RenderTarget): string {
   const localRules = target.id === "global" ? globalSurgeLocalRules : undefined;
-  return withHeader(
-    target,
-    renderGroupedLines(target, (rules, groupName) => [
-      ...(localRules?.get(groupName) ?? []),
-      ...rules.domain.map((value) => `DOMAIN,${value}`),
-      ...rules.domainSuffix.map((value) => `DOMAIN-SUFFIX,${value}`),
-      ...rules.domainKeyword.map((value) => `DOMAIN-KEYWORD,${value}`),
-      ...rules.processName.map((value) => `PROCESS-NAME,${value}`),
-      ...rules.ipCidr.map((value) => `IP-CIDR,${value},no-resolve`),
-      ...rules.ipCidr6.map((value) => `IP-CIDR6,${value},no-resolve`),
-      ...rules.asn.map((value) => `IP-ASN,${value},no-resolve`)
-    ])
-  );
+  const lines = renderGroupedLines(target, (rules, groupName) => [
+    ...(localRules?.get(groupName) ?? []),
+    ...rules.domain.map((value) => `DOMAIN,${value}`),
+    ...rules.domainSuffix.map((value) => `DOMAIN-SUFFIX,${value}`),
+    ...rules.domainKeyword.map((value) => `DOMAIN-KEYWORD,${value}`),
+    ...rules.processName.map((value) => `PROCESS-NAME,${value}`),
+    ...rules.ipCidr.map((value) => `IP-CIDR,${value},no-resolve`),
+    ...rules.ipCidr6.map((value) => `IP-CIDR6,${value},no-resolve`),
+    ...rules.asn.map((value) => `IP-ASN,${value},no-resolve`)
+  ]);
+  if (localRules) {
+    const renderedGroups = new Set(target.groups.map((group) => group.name));
+    for (const [groupName, extraLines] of localRules) {
+      if (!renderedGroups.has(groupName) && extraLines.length > 0) {
+        if (lines.length > 0) {
+          lines.push("");
+        }
+        lines.push(`# ${groupName}`, ...extraLines);
+      }
+    }
+  }
+  return withHeader(target, lines);
 }
 
 function renderClash(target: RenderTarget): string {

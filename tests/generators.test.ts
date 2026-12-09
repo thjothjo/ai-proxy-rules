@@ -15,6 +15,13 @@ it("preserves subscriber-maintained Cursor rules in the generated global Surge l
     "DOMAIN,api3.cursor.sh,extended-matching",
     "DOMAIN-SUFFIX,us12.cursorvm.com,extended-matching"
   ]);
+
+  const exaGroup = lines.indexOf("# Exa / Core");
+  expect(exaGroup).toBeGreaterThanOrEqual(0);
+  expect(lines.slice(exaGroup + 1, exaGroup + 3)).toEqual([
+    "DOMAIN,api.exa.ai,extended-matching",
+    "DOMAIN,mcp.exa.ai,extended-matching"
+  ]);
 });
 
 const anthropic: ProviderSource = {
