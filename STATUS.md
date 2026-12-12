@@ -1,7 +1,7 @@
 # STATUS
 
 Last generated: 2026-12-12
-Providers: 102 · Total rules: 444
+Providers: 102 · Total rules: 450
 
 | Provider | ID | Scope | Categories | Aliases | Rules | Sources |
 |---|---|---|---|---|---:|---|
@@ -43,7 +43,7 @@ Providers: 102 · Total rules: 444
 | Fireworks AI | `fireworks-ai` | global | model | - | 1 | _handwritten_ |
 | Gamma | `gamma` | global | - | - | 1 | _handwritten_ |
 | Genspark | `genspark` | global | - | - | 1 | _handwritten_ |
-| Google AI | `google-ai` | global | coding, model | gemini, ai-studio, notebooklm, antigravity | 54 | blackmatrix7, fetched 2026-12-12; v2fly, fetched 2026-12-12 |
+| Google AI | `google-ai` | global | coding, model | gemini, ai-studio, notebooklm, antigravity | 60 | blackmatrix7, fetched 2026-12-12; v2fly, fetched 2026-12-12 |
 | Grammarly | `grammarly` | global | - | - | 1 | _handwritten_ |
 | Groq | `groq` | global | model | - | 1 | v2fly, fetched 2026-12-12 |
 | H2O.ai | `h2o-ai` | global | model | - | 1 | _handwritten_ |
