@@ -47,6 +47,8 @@ jobs:
       - run: pnpm test
       - run: pnpm generate
       - run: pnpm status
+      - name: Block deletion or replacement of existing rule lines
+        run: python3 scripts/check-append-only.py
       - name: Commit generated data and rules
         if: github.event_name != 'pull_request'
         run: |
